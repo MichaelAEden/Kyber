@@ -4,7 +4,7 @@
 //
 // Alberto Dequino <alberto.dequino@unibo.it>
 
-#ifndef _TEST_HELLOWORLD_INCLUDE_GUARD_
-#define _TEST_HELLOWORLD_INCLUDE_GUARD_
+#ifndef _TEST_NTT_INCLUDE_GUARD_
+#define _TEST_NTT_INCLUDE_GUARD_
 
-#endif //_TEST_MAGIAMESH_INCLUDE_GUARD_
+#endif //_TEST_NTT_INCLUDE_GUARD_
