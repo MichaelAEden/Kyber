@@ -7,25 +7,72 @@
 #include <stdint.h>
 #include "tile.h"
 
+// See Appendix A of FIPS 203.
+static const uint16_t ZETA_VALUES_NTT[] = {
+    1, 1729, 2580, 3289, 2642, 630, 1897, 848,
+    1062, 1919, 193, 797, 2786, 3260, 569, 1746,
+    296, 2447, 1339, 1476, 3046, 56, 2240, 1333,
+    1426, 2094, 535, 2882, 2393, 2879, 1974, 821,
+    289, 331, 3253, 1756, 1197, 2304, 2277, 2055,
+    650, 1977, 2513, 632, 2865, 33, 1320, 1915,
+    2319, 1435, 807, 452, 1438, 2868, 1534, 2402,
+    2647, 2617, 1481, 648, 2474, 3110, 1227, 910,
+    17, 2761, 583, 2649, 1637, 723, 2288, 1100,
+    1409, 2662, 3281, 233, 756, 2156, 3015, 3050,
+    1703, 1651, 2789, 1789, 1847, 952, 1461, 2687,
+    939, 2308, 2437, 2388, 733, 2337, 268, 641,
+    1584, 2298, 2037, 3220, 375, 2549, 2090, 1645,
+    1063, 319, 2773, 757, 2099, 561, 2466, 2594,
+    2804, 1092, 403, 1026, 1143, 2150, 2775, 886,
+    1722, 1212, 1874, 1029, 2110, 2935, 885, 2154
+};
+
 /**
- * This test gently asks for each tile to say hello world.
+ * Compute a mod b, and ensure result is positive.
+ */
+int modulo(const int a, const int b) {
+    int m = a % b;
+    if (m < 0) m += b;
+    return m;
+}
+
+/**
+ * Compute NTT of arbitrary polynomial.
  */
 int main(void)
 {
-    uint32_t hartid = get_hartid();
+    const int q = 3329;
+    const int n = 256;
 
-    int test = NULL;
+    int32_t p[n];
+    for (int i = 0; i < n; i++) {
+        p[i] = i;
+    }
 
-    volatile float a = -12.0456f;
-    volatile float b = 4.0f;
-    volatile float c = a + b;
+    int i = 1;
+    int length = 128;
+    while (length >= 2) {
+        int start = 0;
+        while (start < 256) {
+            const int zeta = ZETA_VALUES_NTT[i];
+            i++;
+            int j = start;
+            while (j < start + length) {
+                int t = modulo(zeta * p[j + length], q);
+                p[j + length] = modulo(p[j] - t, q);
+                p[j] = modulo(p[j] + t, q);
+                j++;
+            }
+            start += 2 * length;
+        }
+        length /= 2;
+    }
 
-    int test_integer = -123;
-
-    uint32_t *v = (uint32_t *)&c;
-    printf("Hello world! %#x\n", *v);
-    // printf("Hello world! %f\n", c);
-    printf("Hello world! %d\n", test_integer);
+    printf("NTT = ");
+    for (int i = 0; i < n; i++) {
+        printf("%d, ", p[i]);
+    }
+    printf("\n");
 
     return 0;
 }
