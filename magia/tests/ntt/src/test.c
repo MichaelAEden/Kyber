@@ -49,6 +49,9 @@ int main(void)
         p[i] = i;
     }
 
+    perf_init();
+    int start = perf_get_cycles();
+
     int i = 1;
     int length = 128;
     while (length >= 2) {
@@ -67,6 +70,9 @@ int main(void)
         }
         length /= 2;
     }
+
+    int end = perf_get_cycles();
+    printf("NTT cycles: %d\n", (int) (end - start));
 
     printf("NTT = ");
     for (int i = 0; i < n; i++) {
