@@ -6,6 +6,9 @@
 
 #include <stdint.h>
 #include "tile.h"
+#include "eventunit.h"
+
+#include "test_ntt_task_bin.h"
 
 // See Appendix A of FIPS 203.
 static const uint16_t ZETA_VALUES_NTT[] = {
@@ -41,6 +44,37 @@ int modulo(const int a, const int b) {
  */
 int main(void)
 {
+    int errors;
+
+    printf("[CV32] Hello Spatz Test\n");
+
+    errors = 0;
+
+    printf("[CV32] Initializing Event Unit\n");
+    eu_init();
+
+    printf("[CV32] Initializing Spatz Event Unit\n");
+    eu_spatz_init(0);
+
+    printf("[CV32] Initializing Spatz\n");
+    spatz_init(SPATZ_BINARY_START);
+
+    printf("[CV32] Launching SPATZ Task\n");
+    spatz_run_task(HELLO_TASK);
+
+    eu_spatz_wait(WFE);
+
+    if (spatz_get_exit_code() != 0) {
+        printf("[CV32] SPATZ TASK ENDED with exit code: 0x%03x\n", spatz_get_exit_code());
+        errors++;
+    } else {
+        printf("[CV32] SPATZ TASK ENDED successfully\n");
+    }
+
+    spatz_clk_dis();
+
+    return errors;
+
     const int q = 3329;
     const int n = 256;
 

@@ -12,7 +12,18 @@ file(GLOB_RECURSE TEST_SRCS
   "src/*.c"
 )
 
-add_executable(${TEST_NAME} ${TEST_SRCS})
+# Compile Spatz task
+add_spatz_task(
+    TEST_NAME ${TEST_NAME}
+    TASK_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/src/task.c
+    FIRST_TASK_NAME hello_task
+)
+
+# Compile CV32 executable with embedded Spatz binary
+add_cv32_executable_with_spatz(
+    TARGET_NAME ${TEST_NAME}
+    SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/src/test.c
+)
 target_include_directories(${TEST_NAME} PUBLIC include)
 
 target_compile_options(${TEST_NAME}
