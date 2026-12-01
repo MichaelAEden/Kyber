@@ -4,6 +4,7 @@
 
 #include "ntt.h"
 #include "mlkem.h"
+#include "test_polynomial.h"
 #include "test_kyber_task_bin.h"
 
 int main(void)
@@ -18,6 +19,12 @@ int main(void)
     spatz_init(SPATZ_BINARY_START);
 
     spatz_clk_dis();
+
+    // Run unit tests on a single tile.
+    if (get_hartid() == 0) {
+        run_polynomial_tests();
+        printf("Unit tests finished.\n");
+    }
 
     uint16_t coef[MLKEM_N];
     for (int i = 0; i < MLKEM_N; i++) {
