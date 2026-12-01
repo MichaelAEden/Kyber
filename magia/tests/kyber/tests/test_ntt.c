@@ -18,7 +18,8 @@ static void test_ntt(void)
     for (int i = 0; i < MLKEM_N; i++) {
         coef[i] = i;
     }
-    polynomial_init(&p, coef);
+    bool is_ntt = false;
+    polynomial_init(&p, coef, is_ntt);
 
     ntt(&p);
 

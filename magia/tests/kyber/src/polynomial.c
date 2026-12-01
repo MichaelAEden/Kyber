@@ -15,11 +15,11 @@ static void require_valid_polynomial(const polynomial_t *p)
     require_coefficients_below_q(p->coef);
 }
 
-void polynomial_init(polynomial_t *p, const uint16_t coef[MLKEM_N])
+void polynomial_init(polynomial_t *p, const uint16_t coef[MLKEM_N], bool is_ntt)
 {
     require_coefficients_below_q(coef);
 
-    polynomial_t output = {.is_ntt = false};
+    polynomial_t output = {.is_ntt = is_ntt};
     for (size_t i = 0; i < MLKEM_N; i++) {
         output.coef[i] = coef[i];
     }
@@ -33,7 +33,7 @@ void polynomial_add(polynomial_t *result, const polynomial_t *a, const polynomia
     // However, both polynomials must be in the same domain.
     ASSERT(a->is_ntt == b->is_ntt, "Polynomials must be in same domain.");
 
-    polynomial_t output = {.is_ntt = false};
+    polynomial_t output = {.is_ntt = a->is_ntt};
     for (size_t i = 0; i < MLKEM_N; i++) {
         const int32_t sum = (int32_t)a->coef[i] + (int32_t)b->coef[i];
         output.coef[i] = (uint16_t)(sum % MLKEM_Q);
@@ -48,7 +48,7 @@ void polynomial_sub(polynomial_t *result, const polynomial_t *a, const polynomia
     // However, both polynomials must be in the same domain.
     ASSERT(a->is_ntt == b->is_ntt, "Polynomials must be in same domain.");
 
-    polynomial_t output = {.is_ntt = false};
+    polynomial_t output = {.is_ntt = a->is_ntt};
     for (size_t i = 0; i < MLKEM_N; i++) {
         // In C, % can return a negative value, so add q to keep the dividend
         // positive.

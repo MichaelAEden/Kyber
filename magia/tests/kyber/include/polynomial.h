@@ -18,7 +18,7 @@ typedef struct {
 /**
  * Create and validate polynomial.
  */
-void polynomial_init(polynomial_t *p, const uint16_t coef[MLKEM_N]);
+void polynomial_init(polynomial_t *p, const uint16_t coef[MLKEM_N], bool is_ntt);
 
 void polynomial_add(polynomial_t *result, const polynomial_t *a, const polynomial_t *b);
 void polynomial_sub(polynomial_t *result, const polynomial_t *a, const polynomial_t *b);

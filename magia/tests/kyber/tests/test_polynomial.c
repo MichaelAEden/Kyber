@@ -18,8 +18,9 @@ static void set_up_polynomials(void)
         f_coef[i] = i;
         g_coef[i] = MLKEM_Q - 1 - i;
     }
-    polynomial_init(&f, f_coef);
-    polynomial_init(&g, g_coef);
+    bool is_ntt = false;
+    polynomial_init(&f, f_coef, is_ntt);
+    polynomial_init(&g, g_coef, is_ntt);
 }
 
 static void test_polynomial_init(void)
@@ -61,8 +62,9 @@ static void test_polynomial_largest_values(void)
         f_coef[i] = 0;
         g_coef[i] = MLKEM_Q - 1;
     }
-    polynomial_init(&f, f_coef);
-    polynomial_init(&g, g_coef);
+    bool is_ntt = false;
+    polynomial_init(&f, f_coef, is_ntt);
+    polynomial_init(&g, g_coef, is_ntt);
 
     // (q - 1) + (q - 1) = q - 2 (mod q).
     polynomial_add(&h, &g, &g);
