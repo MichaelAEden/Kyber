@@ -8,7 +8,7 @@
 #include "tile.h"
 #include "eventunit.h"
 
-#include "test_ntt_task_bin.h"
+#include "test_kyber_task_bin.h"
 
 // See Appendix A of FIPS 203.
 static const uint16_t ZETA_VALUES_NTT[] = {

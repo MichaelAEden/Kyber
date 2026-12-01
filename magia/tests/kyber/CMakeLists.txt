@@ -6,23 +6,19 @@
 # Philip Wiese <wiesep@iis.ee.ethz.ch>
 # Alberto Dequino <alberto.dequino@unibo.it>
 
-set(TEST_NAME test_ntt)
-
-file(GLOB_RECURSE TEST_SRCS
-  "src/*.c"
-)
+set(TEST_NAME test_kyber)
 
 # Compile Spatz task
 add_spatz_task(
     TEST_NAME ${TEST_NAME}
-    TASK_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/src/task.c
+    TASK_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/src/spatz_task/hello_task.c
     FIRST_TASK_NAME hello_task
 )
 
 # Compile CV32 executable with embedded Spatz binary
 add_cv32_executable_with_spatz(
     TARGET_NAME ${TEST_NAME}
-    SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/src/test.c
+    SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/main.c
 )
 target_include_directories(${TEST_NAME} PUBLIC include)
 
