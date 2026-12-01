@@ -14,7 +14,6 @@
               "EXPECT_EQ(" #expected ", " #actual ")")
 
 // Assert two uint16_t arrays have equal values in their first n elements.
-// Reports first failure.
 #define EXPECT_ARRAY_EQ(expected, actual, n)                                 \
     expect_array_eq((expected), (actual), (n), __func__, __FILE__, __LINE__, \
                     "EXPECT_ARRAY_EQ(" #expected ", " #actual ", " #n ")")

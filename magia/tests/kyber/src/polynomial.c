@@ -17,8 +17,6 @@ static void require_valid_polynomial(const polynomial_t *p)
 
 void polynomial_init(polynomial_t *p, const uint16_t coef[MLKEM_N])
 {
-    ASSERT(p != NULL, "Polynomial must not be NULL");
-    ASSERT(coef != NULL, "Coefficients must not be NULL");
     require_coefficients_below_q(coef);
 
     polynomial_t output = {.is_ntt = false};
@@ -31,7 +29,9 @@ void polynomial_init(polynomial_t *p, const uint16_t coef[MLKEM_N])
 
 void polynomial_add(polynomial_t *result, const polynomial_t *a, const polynomial_t *b)
 {
-    ASSERT(result != NULL, "Result must not be NULL");
+    // In both the NTT and non-NTT case, addition is element-wise.
+    // However, both polynomials must be in the same domain.
+    ASSERT(a->is_ntt == b->is_ntt, "Polynomials must be in same domain.");
 
     polynomial_t output = {.is_ntt = false};
     for (size_t i = 0; i < MLKEM_N; i++) {
@@ -44,7 +44,9 @@ void polynomial_add(polynomial_t *result, const polynomial_t *a, const polynomia
 
 void polynomial_sub(polynomial_t *result, const polynomial_t *a, const polynomial_t *b)
 {
-    ASSERT(result != NULL, "Result must not be NULL");
+    // In both the NTT and non-NTT case, subtraction is element-wise.
+    // However, both polynomials must be in the same domain.
+    ASSERT(a->is_ntt == b->is_ntt, "Polynomials must be in same domain.");
 
     polynomial_t output = {.is_ntt = false};
     for (size_t i = 0; i < MLKEM_N; i++) {
