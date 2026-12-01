@@ -6,8 +6,11 @@
 #include "ntt.h"
 #include "unit_test.h"
 
+static const uint16_t NTT_EXPECTED[] = {
+#include "ntt_expected.inc"
+};
+
 static uint16_t coef[MLKEM_N];
-static uint16_t expected[MLKEM_N];
 static polynomial_t p;
 
 static void test_ntt(void)
@@ -19,14 +22,8 @@ static void test_ntt(void)
 
     ntt(&p);
 
-    // Only check first few values.
-    expected[0] = 2429;
-    expected[1] = 2845;
-    expected[2] = 425;
-    expected[3] = 795;
-    expected[4] = 1865;
-
-    EXPECT_ARRAY_EQ(expected, p.coef, 5);
+    EXPECT_TRUE(p.is_ntt);
+    EXPECT_ARRAY_EQ(NTT_EXPECTED, p.coef, MLKEM_N);
 }
 
 void run_ntt_tests(void)
