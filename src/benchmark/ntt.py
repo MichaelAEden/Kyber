@@ -9,7 +9,7 @@ from math_.polynomial_ring import Polynomial
 def generate_comparison_file(output_path: Path):
     """
     Compute NTT of arbitrary polynomial, and write the output coefficients to a
-    file for comparison with the output of the C implementation.
+    file for comparison with the C implementation.
     """
     n = 256
     q = 3329

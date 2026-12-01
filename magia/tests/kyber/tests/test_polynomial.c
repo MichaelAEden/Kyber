@@ -6,6 +6,10 @@
 #include "polynomial.h"
 #include "unit_test.h"
 
+static const uint16_t POLYNOMIAL_MUL_EXPECTED[] = {
+#include "polynomial_mul_expected.inc"
+};
+
 static uint16_t f_coef[MLKEM_N];
 static uint16_t g_coef[MLKEM_N];
 static uint16_t expected[MLKEM_N];
@@ -56,6 +60,20 @@ static void test_polynomial_sub(void)
     EXPECT_ARRAY_EQ(expected, h.coef, MLKEM_N);
 }
 
+static void test_polynomial_mul(void)
+{
+    for (int i = 0; i < MLKEM_N; i++) {
+        f_coef[i] = i;
+        g_coef[i] = MLKEM_Q - i - 1;
+    }
+    bool is_ntt = true;
+    polynomial_init(&f, f_coef, is_ntt);
+    polynomial_init(&g, g_coef, is_ntt);
+
+    polynomial_mul(&h, &f, &g);
+    EXPECT_ARRAY_EQ(POLYNOMIAL_MUL_EXPECTED, h.coef, MLKEM_N);
+}
+
 static void test_polynomial_largest_values(void)
 {
     for (int i = 0; i < MLKEM_N; i++) {
@@ -86,5 +104,6 @@ void run_polynomial_tests(void)
     test_polynomial_init();
     test_polynomial_add();
     test_polynomial_sub();
+    test_polynomial_mul();
     test_polynomial_largest_values();
 }
