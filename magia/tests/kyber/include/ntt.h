@@ -6,10 +6,11 @@
 #include <stdint.h>
 
 #include "mlkem.h"
+#include "polynomial.h"
 
 /**
  * Compute NTT of polynomial in place (Algorithm 9 of FIPS 203).
  */
-void ntt(int32_t p[MLKEM_N]);
+void ntt(polynomial_t *p);
 
 #endif // NTT_H

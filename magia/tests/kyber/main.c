@@ -19,22 +19,24 @@ int main(void)
 
     spatz_clk_dis();
 
-    int32_t p[MLKEM_N];
+    uint16_t coef[MLKEM_N];
     for (int i = 0; i < MLKEM_N; i++) {
-        p[i] = i;
+        coef[i] = i;
     }
+    polynomial_t p = {};
+    polynomial_init(&p, coef);
 
     perf_init();
     int start = perf_get_cycles();
 
-    ntt(p);
+    ntt(&p);
 
     int end = perf_get_cycles();
     printf("NTT cycles: %d\n", (int) (end - start));
 
     printf("NTT = ");
     for (int i = 0; i < MLKEM_N; i++) {
-        printf("%d, ", p[i]);
+        printf("%d, ", p.coef[i]);
     }
     printf("\n");
 

@@ -1,6 +1,8 @@
 // Number-Theoretic Transform (NTT). See Section 4.3 of FIPS 203.
 
 #include "ntt.h"
+#include "polynomial.h"
+#include "debug.h"
 
 // See Appendix A of FIPS 203.
 static const uint16_t ZETA_VALUES_NTT[] = {
@@ -23,16 +25,18 @@ static const uint16_t ZETA_VALUES_NTT[] = {
 };
 
 /**
- * Compute a mod b, and ensure result is positive.
+ * Compute a mod q, and ensure result is positive.
  */
-static int modulo(const int a, const int b) {
-    int m = a % b;
-    if (m < 0) m += b;
+static uint16_t modulo(const int32_t a) {
+    int32_t m = a % MLKEM_Q;
+    if (m < 0) m += MLKEM_Q;
     return m;
 }
 
-void ntt(int32_t p[MLKEM_N])
+void ntt(polynomial_t *p)
 {
+    ASSERT(!p->is_ntt, "Cannot perform NTT on polynomial already in NTT domain.");
+
     int i = 1;
     int length = 128;
     while (length >= 2) {
@@ -42,13 +46,15 @@ void ntt(int32_t p[MLKEM_N])
             i++;
             int j = start;
             while (j < start + length) {
-                int t = modulo(zeta * p[j + length], MLKEM_Q);
-                p[j + length] = modulo(p[j] - t, MLKEM_Q);
-                p[j] = modulo(p[j] + t, MLKEM_Q);
+                int t = modulo((int32_t) zeta * p->coef[j + length]);
+                p->coef[j + length] = modulo((int32_t) p->coef[j] - t);
+                p->coef[j] = modulo((int32_t) p->coef[j] + t);
                 j++;
             }
             start += 2 * length;
         }
         length /= 2;
     }
+
+    p->is_ntt = true;
 }

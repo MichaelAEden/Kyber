@@ -20,7 +20,9 @@ add_cv32_executable_with_spatz(
     TARGET_NAME ${TEST_NAME}
     SOURCES
         ${CMAKE_CURRENT_SOURCE_DIR}/main.c
+        ${CMAKE_CURRENT_SOURCE_DIR}/src/debug.c
         ${CMAKE_CURRENT_SOURCE_DIR}/src/ntt.c
+        ${CMAKE_CURRENT_SOURCE_DIR}/src/polynomial.c
 )
 target_include_directories(${TEST_NAME} PUBLIC include)
 
