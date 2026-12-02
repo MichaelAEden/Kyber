@@ -21,8 +21,10 @@ add_cv32_executable_with_spatz(
     SOURCES
         ${CMAKE_CURRENT_SOURCE_DIR}/main.c
         ${CMAKE_CURRENT_SOURCE_DIR}/src/debug.c
+        ${CMAKE_CURRENT_SOURCE_DIR}/src/modulo.c
         ${CMAKE_CURRENT_SOURCE_DIR}/src/ntt.c
         ${CMAKE_CURRENT_SOURCE_DIR}/src/polynomial.c
+        ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_modulo.c
         ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_ntt.c
         ${CMAKE_CURRENT_SOURCE_DIR}/tests/test_polynomial.c
         ${CMAKE_CURRENT_SOURCE_DIR}/tests/unit_test.c

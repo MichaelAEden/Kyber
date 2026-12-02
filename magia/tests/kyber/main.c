@@ -2,6 +2,7 @@
 #include "tile.h"
 #include "eventunit.h"
 
+#include "test_modulo.h"
 #include "test_ntt.h"
 #include "test_polynomial.h"
 #include "test_kyber_task_bin.h"
@@ -19,6 +20,7 @@ int main(void)
 
     // Run unit tests on a single tile.
     if (get_hartid() == 0) {
+        run_modulo_tests();
         run_ntt_tests();
         run_polynomial_tests();
         printf("Unit tests finished.\n");

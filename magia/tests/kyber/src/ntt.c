@@ -1,5 +1,6 @@
 // Number-Theoretic Transform (NTT). See Section 4.3 of FIPS 203.
 
+#include "modulo.h"
 #include "ntt.h"
 #include "polynomial.h"
 #include "debug.h"
@@ -24,15 +25,6 @@ static const uint16_t ZETA_VALUES_NTT[] = {
     1722, 1212, 1874, 1029, 2110, 2935, 885, 2154
 };
 
-/**
- * Compute a mod q, and ensure result is positive.
- */
-static uint16_t modulo(const int32_t a) {
-    int32_t m = a % MLKEM_Q;
-    if (m < 0) m += MLKEM_Q;
-    return m;
-}
-
 void ntt(polynomial_t *p)
 {
     ASSERT(!p->is_ntt, "Cannot perform NTT on polynomial already in NTT domain.");
@@ -46,7 +38,7 @@ void ntt(polynomial_t *p)
             i++;
             int j = start;
             while (j < start + length) {
-                int t = modulo((int32_t) zeta * p->coef[j + length]);
+                int t = modulo_product(zeta, p->coef[j + length]);
                 p->coef[j + length] = modulo((int32_t) p->coef[j] - t);
                 p->coef[j] = modulo((int32_t) p->coef[j] + t);
                 j++;
