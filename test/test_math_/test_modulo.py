@@ -2,7 +2,7 @@ import unittest
 
 import numpy as np
 
-from math_.modulo import modular_rounding
+from math_.modulo import modular_rounding, montgomery_multiplication, MONTGOMERY_FACTOR
 
 
 class TestModularRounding(unittest.TestCase):
@@ -40,3 +40,20 @@ class TestModularRounding(unittest.TestCase):
         y = modular_rounding(x, q=q)
 
         np.testing.assert_array_equal(y, np.ones(4))
+
+
+class TestMontgomeryMultiplication(unittest.TestCase):
+
+    def test_small_positive_integers(self):
+        r = montgomery_multiplication(
+            a=2,
+            b=3,
+        )
+        self.assertEqual(6, (r * MONTGOMERY_FACTOR) % 3329)
+
+    def test_large_positive_integers(self):
+        r = montgomery_multiplication(
+            a=3328,
+            b=3328,
+        )
+        self.assertEqual(1, (r * MONTGOMERY_FACTOR) % 3329)

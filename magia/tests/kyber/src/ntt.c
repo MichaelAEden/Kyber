@@ -38,7 +38,7 @@ void ntt(polynomial_t *p)
             i++;
             int j = start;
             while (j < start + length) {
-                int t = modulo_product(zeta, p->coef[j + length]);
+                int t = montgomery_multiplication(zeta, p->coef[j + length]) * MONTGOMERY_FACTOR % MLKEM_Q;
                 p->coef[j + length] = modulo((int32_t) p->coef[j] - t);
                 p->coef[j] = modulo((int32_t) p->coef[j] + t);
                 j++;
