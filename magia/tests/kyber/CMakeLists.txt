@@ -11,8 +11,10 @@ set(TEST_NAME test_kyber)
 # Compile Spatz task
 add_spatz_task(
     TEST_NAME ${TEST_NAME}
-    TASK_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/src/spatz_task/hello_task.c
-    FIRST_TASK_NAME hello_task
+    TASK_SOURCES ${CMAKE_CURRENT_SOURCE_DIR}/src/spatz_task/ntt_task.c
+    FIRST_TASK_NAME ntt_task
+    INCLUDE_DIRS
+        ${CMAKE_CURRENT_SOURCE_DIR}/include
 )
 
 # Compile CV32 executable with embedded Spatz binary

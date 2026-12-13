@@ -1,6 +1,7 @@
 #include <stdint.h>
 #include "tile.h"
 #include "eventunit.h"
+#include "idma.h"
 
 #include "test_modulo.h"
 #include "test_ntt.h"
@@ -9,14 +10,13 @@
 
 int main(void)
 {
-    // Initialize Spatz.
-    printf("[CV32] Initializing Event Unit\n");
+    // Initialize Spatz, Data Movement Accelerator (DMA).
+    // TODO: should this be done once, or for every invocation?
     eu_init();
-    printf("[CV32] Initializing Spatz Event Unit\n");
     eu_spatz_init(0);
-    printf("[CV32] Initializing Spatz\n");
     spatz_init(SPATZ_BINARY_START);
-    spatz_clk_dis();
+    idma_init();
+    eu_idma_init(0);
 
     // Run unit tests on a single tile.
     if (get_hartid() == 0) {
